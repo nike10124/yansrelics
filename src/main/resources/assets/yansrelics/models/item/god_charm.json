@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "minecraft:item/emerald"
-                 },
-    "parent":  "item/handheld"
-}

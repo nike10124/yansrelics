@@ -4,10 +4,16 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
-/** 创造模式页签。 */
+/**
+ * 创造模式页签。
+ *
+ * <p>图标暂用原版书本占位；有第一件物品后把 {@code icon} 换成它，
+ * 并在 {@code displayItems} 里逐件 {@code output.accept(...)}。
+ */
 public final class ModCreativeTabs {
 
     public static final DeferredRegister<CreativeModeTab> TABS =
@@ -15,12 +21,9 @@ public final class ModCreativeTabs {
 
     public static final RegistryObject<CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.yansrelics.main"))
-            .icon(() -> new ItemStack(ModItems.GOD_CHARM.get()))
+            .icon(() -> new ItemStack(Items.BOOK))
             .displayItems((parameters, output) -> {
-                output.accept(ModItems.DIVINE_BLADE.get());
-                output.accept(ModItems.RELIC_PICKAXE.get());
-                output.accept(ModItems.GOD_CHARM.get());
-                output.accept(ModItems.AMBROSIA.get());
+                // 物品加入后在这里 accept
             })
             .build());
 

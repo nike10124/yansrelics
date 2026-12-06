@@ -1,12 +1,3 @@
 {
-  "itemGroup.yansrelics.main": "Yan's Relics of the Gods",
-  "item.yansrelics.divine_blade": "Divine Blade",
-  "item.yansrelics.relic_pickaxe": "Relic Pickaxe",
-  "item.yansrelics.god_charm": "Charm of the Gods",
-  "item.yansrelics.ambrosia": "Ambrosia",
-  "tooltip.yansrelics.divine_blade.line1": "Heavier than any mortal blade.",
-  "tooltip.yansrelics.god_charm.line1": "A relic that remembers its owner.",
-  "jei.yansrelics.god_charm.info": "Equip it in a Charm slot. It grants bonus attack damage and armor.",
-  "jei.yansrelics.divine_blade.info": "A slow, heavy blade with high damage.",
-  "curios.identifier.charm": "Charm"
+  "itemGroup.yansrelics.main": "Yan's Relics of the Gods"
 }
