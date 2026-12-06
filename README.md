@@ -2,6 +2,7 @@
 
 物品填充型模组（武器 / 工具 / **饰品为主** / **道具为主**）。
 Minecraft 1.20.1 · Forge 47 · 依赖 Curios（必装）、JEI（可选）。
+仓库：<https://github.com/nike10124/yansrelics>
 
 > **当前状态：空骨架，可构建，尚未实现任何物品。**
 > 设计方向、首批清单由作者给，见 [`docs/交接.md`](docs/交接.md)。
