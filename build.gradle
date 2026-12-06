@@ -1,0 +1,145 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            // ==================== Mixin 环境变量（务必保留）====================
+            // 本模组依赖 Curios，而 Curios 自带 Mixin 与 SRG refmap；开发环境用 official 映射，
+            // 没有这两行 runClient 会报 InvalidAccessorException: No candidates ... f_19803_Z。
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+
+        client {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            jvmArgs '-Xms1G', '-Xmx4G', '-XX:MaxMetaspaceSize=1G', '-XX:CICompilerCount=2'
+        }
+
+        server {
+            property 'forge.enabledGameTestNamespaces', mod_id
+            args '--nogui'
+        }
+
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        data {
+            workingDirectory project.file('run-data')
+            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+        }
+    }
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+repositories {
+    maven { url 'https://maven.aliyun.com/repository/public' }
+    maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+    mavenCentral()
+    maven { url = 'https://maven.minecraftforge.net/' }
+    // 本机共享离线仓库（由 forge-mdk/design/make_local_m2.py 生成）。
+    // 新机器上没有这个目录时，把下面这行改成自己灌好的 libs-m2 路径，或联网走官方源。
+    maven { url = uri("file:///D:/MCModDev/forge-mdk/libs-m2/maven") }
+    maven { url = uri("${projectDir}/libs-m2/maven") }
+}
+
+configurations.configureEach {
+    resolutionStrategy {
+        // 本机 Gradle 缓存只有 srgutils 0.4.15，runClient 的 minecraftCopy 点名 0.4.11。
+        force 'net.minecraftforge:srgutils:0.4.15'
+    }
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+
+    // ---- Curios（饰品栏，本模组核心）----
+    compileOnly fg.deobf("maven.modrinth:curios-forge:${curios_version_short}")
+    runtimeOnly fg.deobf("maven.modrinth:curios-forge:${curios_version_short}")
+
+    // ---- JEI（配方页，可选）----
+    compileOnly fg.deobf('maven.modrinth:jei:15.74.0.229')
+    runtimeOnly fg.deobf('maven.modrinth:jei:15.74.0.229')
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    // 必须显式声明 UTF-8：Windows 中文系统默认 GBK，用 expand 处理含中文的
+    // mods.toml / pack.mcmeta 会把多字节字符写坏（游戏里模组名末尾出现「�?」）。
+    filteringCharset = 'UTF-8'
+
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            curios_version         : curios_version,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+                'Specification-Title'     : mod_id,
+                'Specification-Vendor'    : mod_authors,
+                'Specification-Version'   : '1',
+                'Implementation-Title'    : project.name,
+                'Implementation-Version'  : project.jar.archiveVersion,
+                'Implementation-Vendor'   : mod_authors,
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifact jar
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/mcmodsrepo"
+        }
+    }
+}
