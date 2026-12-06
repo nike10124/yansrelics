@@ -29,6 +29,8 @@ src/main/resources/assets/yansrelics/lang/{zh_cn,en_us}.json
 
 ## 开发约定
 
+> 硬性要求（报错必须修根因、mixin 不许降级跳过、功能 1:1 实现、不擅自改原版）见 [`docs/交接.md`](docs/交接.md) 第 0 节。
+
 1. 一件物品一个文件，注册集中在 `ModItems`。
 2. 无条件属性写物品侧（饰品的 `getAttributeModifiers`），条件型效果才进事件。
 3. 强度型能力给配置开关（`ForgeConfigSpec` + 中文 comment）。
