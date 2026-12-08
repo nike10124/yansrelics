@@ -1,10 +1,13 @@
 {
   "item.yansrelics.ordinary_branch": "一段看似普通的枝条",
   "item.yansrelics.ordinary_ring": "一枚看似普通的指环",
+  "item.yansrelics.immortal_ring": "不朽之戒",
   "itemGroup.yansrelics.main": "Yan 的神之遗物",
-  "tooltip.yansrelics.ordinary_ring.l1": "· 佩戴时，生命值不会低于最大值的 10%",
-  "tooltip.yansrelics.ordinary_ring.l2": "· 不会死亡：虚空、/kill 与其他致死效果一律无效",
-  "tooltip.yansrelics.ordinary_ring.l3": "· 挡下针对佩戴者的「清除实体」效果",
-  "tooltip.yansrelics.ordinary_ring.l4": "——看起来只是一枚普通指环",
-  "message.yansrelics.ordinary_ring.saved": "【枝条与指环】有什么东西替你挡下了死亡"
+  "tooltip.yansrelics.ordinary_ring.hint": "向它奉献某物，以此展现它全部的力量。",
+  "tooltip.yansrelics.immortal_ring.flavor": "佩戴此戒者，登临不朽。",
+  "tooltip.yansrelics.immortal_ring.header": "佩戴时：",
+  "tooltip.yansrelics.immortal_ring.l1": "· 永生不灭（生命值不会低于最大生命值的10%，寻常物品不会给你带来终结）",
+  "tooltip.yansrelics.immortal_ring.l2": "· 永恒存在（你不会被清除）",
+  "message.yansrelics.ordinary_ring.awakened": "指环在你手中沉了下去。",
+  "message.yansrelics.ordinary_ring.saved": "【不朽之戒】有什么东西替你挡下了死亡"
 }

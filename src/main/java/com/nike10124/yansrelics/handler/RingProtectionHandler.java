@@ -1,6 +1,7 @@
 package com.nike10124.yansrelics.handler;
 
 import com.nike10124.yansrelics.ModItems;
+import com.nike10124.yansrelics.item.OrdinaryRingItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -40,13 +41,19 @@ public final class RingProtectionHandler {
     private RingProtectionHandler() {
     }
 
-    /** 该玩家是否戴着指环（服务端判定；Curios 的查询在客户端没有意义）。 */
+    /**
+     * 该玩家是否戴着**已唤醒**的指环（服务端判定；Curios 的查询在客户端没有意义）。
+     *
+     * <p>没唤醒的「看似普通的指环」只有一行提示，不提供任何防护。
+     */
     public static boolean isProtected(Player player) {
         if (player.level().isClientSide) {
             return false;
         }
         return CuriosApi.getCuriosInventory(player)
-                .map(handler -> handler.isEquipped(ModItems.ORDINARY_RING.get()))
+                .map(handler -> handler.findFirstCurio(ModItems.ORDINARY_RING.get())
+                        .map(slotResult -> OrdinaryRingItem.isAwakened(slotResult.stack()))
+                        .orElse(false))
                 .orElse(false);
     }
 

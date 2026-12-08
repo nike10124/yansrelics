@@ -1,10 +1,13 @@
 {
   "item.yansrelics.ordinary_branch": "An Ordinary-Looking Branch",
   "item.yansrelics.ordinary_ring": "An Ordinary-Looking Ring",
+  "item.yansrelics.immortal_ring": "Ring of Immortality",
   "itemGroup.yansrelics.main": "Yan's Relics of the Gods",
-  "tooltip.yansrelics.ordinary_ring.l1": "· While worn, your health never drops below 10% of maximum",
-  "tooltip.yansrelics.ordinary_ring.l2": "· You cannot die: the void, /kill and other lethal effects are refused",
-  "tooltip.yansrelics.ordinary_ring.l3": "· Blocks \"clear entity\" effects aimed at the wearer",
-  "tooltip.yansrelics.ordinary_ring.l4": "— looks like nothing but an ordinary ring",
-  "message.yansrelics.ordinary_ring.saved": "[Ring] Something refused your death"
+  "tooltip.yansrelics.ordinary_ring.hint": "Offer something to it, and it will show its true power.",
+  "tooltip.yansrelics.immortal_ring.flavor": "Whoever wears this ring shall ascend beyond death.",
+  "tooltip.yansrelics.immortal_ring.header": "When worn:",
+  "tooltip.yansrelics.immortal_ring.l1": "· Undying (health never drops below 10% of max; no ordinary means can end you)",
+  "tooltip.yansrelics.immortal_ring.l2": "· Everlasting (you cannot be removed)",
+  "message.yansrelics.ordinary_ring.awakened": "The ring sinks into your hand.",
+  "message.yansrelics.ordinary_ring.saved": "[Ring of Immortality] Something turned your death aside"
 }
