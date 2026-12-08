@@ -6,6 +6,7 @@
   "refmap": "yansrelics.refmap.json",
   "mixins": [
     "EntityMixin",
+    "FoodDataMixin",
     "PlayerMixin"
   ],
   "injectors": {

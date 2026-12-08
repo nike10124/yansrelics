@@ -39,9 +39,10 @@ public class YansRelics {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         // Curios 5 允许「物品自己实现 ICurioItem」，但仍要登记一次，槽位与佩戴判定才会走它。
-        event.enqueueWork(() -> CuriosApi.registerCurio(
-                ModItems.ORDINARY_RING.get(),
-                (ICurioItem) ModItems.ORDINARY_RING.get()));
+        event.enqueueWork(() -> {
+            CuriosApi.registerCurio(ModItems.ORDINARY_RING.get(), (ICurioItem) ModItems.ORDINARY_RING.get());
+            CuriosApi.registerCurio(ModItems.ORDINARY_BRANCH.get(), (ICurioItem) ModItems.ORDINARY_BRANCH.get());
+        });
         LOGGER.info("[{}] 已加载", MODID);
     }
 }

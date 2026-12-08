@@ -4,7 +4,7 @@
 Minecraft 1.20.1 · Forge 47 · 依赖 Curios（必装）、JEI（可选）。
 仓库：<https://github.com/nike10124/yansrelics>
 
-> **当前状态：可构建**。`ordinary_ring`（一枚看似普通的指环）已实现生存端效果——防清除、免死、血量下限 10%；`ordinary_branch`（一段看似普通的枝条）仍是占位。
+> **当前状态：可构建**。两件物品均已实装：`ordinary_ring`（一枚看似普通的指环）唤醒后防清除、免死、血量下限 10%；`ordinary_branch`（一段看似普通的枝条）戴着时食物回血改为按最大生命值 3% 结算（不低于 1 点）。
 > 设计方向、首批清单由作者给，见 [`docs/交接.md`](docs/交接.md)。
 
 ## 构建

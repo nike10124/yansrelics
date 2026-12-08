@@ -4,6 +4,7 @@
   "item.yansrelics.immortal_ring": "不朽之戒",
   "itemGroup.yansrelics.main": "Yan 的神之遗物",
   "tooltip.yansrelics.ordinary_ring.hint": "向它奉献某物，以此展现它全部的力量。",
+  "tooltip.yansrelics.ordinary_branch.l1": "· 进食回血时，恢复量与你的最大生命值相称",
   "tooltip.yansrelics.immortal_ring.flavor": "佩戴此戒者，登临不朽。",
   "tooltip.yansrelics.immortal_ring.header": "佩戴时：",
   "tooltip.yansrelics.immortal_ring.l1": "· 永生不灭（生命值不会低于最大生命值的10%，寻常物品不会给你带来终结）",

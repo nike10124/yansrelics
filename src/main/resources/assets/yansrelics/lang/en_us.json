@@ -4,6 +4,7 @@
   "item.yansrelics.immortal_ring": "Ring of Immortality",
   "itemGroup.yansrelics.main": "Yan's Relics of the Gods",
   "tooltip.yansrelics.ordinary_ring.hint": "Offer something to it, and it will show its true power.",
+  "tooltip.yansrelics.ordinary_branch.l1": "· When food restores your health, the amount scales with your max health",
   "tooltip.yansrelics.immortal_ring.flavor": "Whoever wears this ring shall ascend beyond death.",
   "tooltip.yansrelics.immortal_ring.header": "When worn:",
   "tooltip.yansrelics.immortal_ring.l1": "· Undying (health never drops below 10% of max; no ordinary means can end you)",
