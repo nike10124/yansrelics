@@ -1,8 +1,11 @@
 package com.nike10124.yansrelics;
 
+import com.nike10124.yansrelics.item.OrdinaryBranchItem;
+import com.nike10124.yansrelics.item.OrdinaryRingItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 /**
  * 全部物品的注册表。
@@ -23,6 +26,14 @@ public final class ModItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, YansRelics.MODID);
 
     // 物品登记在这里，一件一行。
+
+    /** 一段看似普通的枝条（功能未定，先占位）。 */
+    public static final RegistryObject<Item> ORDINARY_BRANCH =
+            ITEMS.register("ordinary_branch", OrdinaryBranchItem::new);
+
+    /** 一枚看似普通的指环（功能未定，先占位）。 */
+    public static final RegistryObject<Item> ORDINARY_RING =
+            ITEMS.register("ordinary_ring", OrdinaryRingItem::new);
 
     private ModItems() {
     }

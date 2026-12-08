@@ -4,7 +4,7 @@
 Minecraft 1.20.1 · Forge 47 · 依赖 Curios（必装）、JEI（可选）。
 仓库：<https://github.com/nike10124/yansrelics>
 
-> **当前状态：空骨架，可构建，尚未实现任何物品。**
+> **当前状态：可构建，已有 2 件占位物品**（`ordinary_branch` 一段看似普通的枝条、`ordinary_ring` 一枚看似普通的指环，功能未定）。
 > 设计方向、首批清单由作者给，见 [`docs/交接.md`](docs/交接.md)。
 
 ## 构建
@@ -21,9 +21,9 @@ cmd /c "gradlew.bat build --offline"
 ```
 src/main/java/com/nike10124/yansrelics/
 ├─ YansRelics.java        入口
-├─ ModItems.java          物品注册表（空）
-├─ ModCreativeTabs.java   创造页签（空）
-└─ item/                  （待创建）一件物品一个文件
+├─ ModItems.java          物品注册表
+├─ ModCreativeTabs.java   创造页签
+└─ item/                  一件物品一个文件
 src/main/resources/assets/yansrelics/lang/{zh_cn,en_us}.json
 ```
 
