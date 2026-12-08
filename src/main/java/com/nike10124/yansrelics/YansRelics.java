@@ -1,11 +1,15 @@
 package com.nike10124.yansrelics;
 
 import com.mojang.logging.LogUtils;
+import com.nike10124.yansrelics.handler.RingProtectionHandler;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /**
  * 《Yan's Relics of the Gods》入口。
@@ -26,10 +30,18 @@ public class YansRelics {
         ModItems.ITEMS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
 
+        // 游戏总线的物品效果（指环的生存端）。
+        MinecraftForge.EVENT_BUS.register(RingProtectionHandler.class);
+
         modBus.addListener(this::commonSetup);
+
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
+        // Curios 5 允许「物品自己实现 ICurioItem」，但仍要登记一次，槽位与佩戴判定才会走它。
+        event.enqueueWork(() -> CuriosApi.registerCurio(
+                ModItems.ORDINARY_RING.get(),
+                (ICurioItem) ModItems.ORDINARY_RING.get()));
         LOGGER.info("[{}] 已加载", MODID);
     }
 }

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.nike10124.yansrelics.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "yansrelics.refmap.json",
+  "mixins": [
+    "EntityMixin",
+    "PlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

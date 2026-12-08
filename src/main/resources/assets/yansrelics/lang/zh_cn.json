@@ -1,5 +1,10 @@
 {
   "item.yansrelics.ordinary_branch": "一段看似普通的枝条",
   "item.yansrelics.ordinary_ring": "一枚看似普通的指环",
-  "itemGroup.yansrelics.main": "Yan 的神之遗物"
+  "itemGroup.yansrelics.main": "Yan 的神之遗物",
+  "tooltip.yansrelics.ordinary_ring.l1": "· 佩戴时，生命值不会低于最大值的 10%",
+  "tooltip.yansrelics.ordinary_ring.l2": "· 不会死亡：虚空、/kill 与其他致死效果一律无效",
+  "tooltip.yansrelics.ordinary_ring.l3": "· 挡下针对佩戴者的「清除实体」效果",
+  "tooltip.yansrelics.ordinary_ring.l4": "——看起来只是一枚普通指环",
+  "message.yansrelics.ordinary_ring.saved": "【枝条与指环】有什么东西替你挡下了死亡"
 }

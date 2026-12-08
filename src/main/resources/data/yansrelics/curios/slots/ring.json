@@ -1,0 +1,10 @@
+{
+  "order": 60,
+  "size": 2,
+  "use_native_gui": true,
+  "render_toggle": true,
+  "addon": false,
+  "operation": "SET",
+  "icon": "curios:slot/empty_ring_slot",
+  "drop_rule": "DEFAULT"
+}
