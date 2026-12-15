@@ -1,14 +1,19 @@
 {
   "item.yansrelics.ordinary_branch": "An Ordinary-Looking Branch",
+  "item.yansrelics.world_tree_branch": "Branch of the World Tree",
   "item.yansrelics.ordinary_ring": "An Ordinary-Looking Ring",
   "item.yansrelics.immortal_ring": "Ring of Immortality",
   "itemGroup.yansrelics.main": "Yan's Relics of the Gods",
   "tooltip.yansrelics.ordinary_ring.hint": "Offer something to it, and it will show its true power.",
-  "tooltip.yansrelics.ordinary_branch.l1": "· When food restores your health, the amount scales with your max health",
+  "tooltip.yansrelics.ordinary_branch.hint": "Offer it your vitality in your darkest moment, and it shall revive.",
+  "tooltip.yansrelics.world_tree_branch.flavor": "Whoever holds this branch is infused with vitality.",
+  "tooltip.yansrelics.world_tree_branch.header": "When worn:",
+  "tooltip.yansrelics.world_tree_branch.l1": "· When food restores your health, the amount scales with your max health",
   "tooltip.yansrelics.immortal_ring.flavor": "Whoever wears this ring shall ascend beyond death.",
   "tooltip.yansrelics.immortal_ring.header": "When worn:",
   "tooltip.yansrelics.immortal_ring.l1": "· Undying (health never drops below 10% of max; no ordinary means can end you)",
   "tooltip.yansrelics.immortal_ring.l2": "· Everlasting (you cannot be removed)",
   "message.yansrelics.ordinary_ring.awakened": "The ring sinks into your hand.",
+  "message.yansrelics.ordinary_branch.awakened": "The branch revives in your hand.",
   "message.yansrelics.ordinary_ring.saved": "[Ring of Immortality] Something turned your death aside"
 }

@@ -1,6 +1,7 @@
 package com.nike10124.yansrelics;
 
 import com.mojang.logging.LogUtils;
+import com.nike10124.yansrelics.handler.BranchAwakeningHandler;
 import com.nike10124.yansrelics.handler.RingProtectionHandler;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -30,8 +31,9 @@ public class YansRelics {
         ModItems.ITEMS.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
 
-        // 游戏总线的物品效果（指环的生存端）。
+        // 游戏总线的物品效果（指环的生存端、枝条的唤醒仪式）。
         MinecraftForge.EVENT_BUS.register(RingProtectionHandler.class);
+        MinecraftForge.EVENT_BUS.register(BranchAwakeningHandler.class);
 
         modBus.addListener(this::commonSetup);
 

@@ -3,16 +3,16 @@ package com.nike10124.yansrelics.item;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
+import com.nike10124.yansrelics.util.Tooltips;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.fml.DistExecutor;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -38,6 +38,10 @@ public class OrdinaryRingItem extends Item implements ICurioItem {
     /** 物品启用的实体事件：35 = 不死图腾的粒子/音效/浮空物品。 */
     private static final byte TOTEM_EVENT = 35;
 
+    /** 觉醒后风味文字的渐变色：金 → 奶油白。 */
+    private static final int FLAVOR_FROM = 0xFFD700;
+    private static final int FLAVOR_TO = 0xFFF3C4;
+
     public OrdinaryRingItem() {
         super(new Properties().stacksTo(1));
     }
@@ -57,6 +61,11 @@ public class OrdinaryRingItem extends Item implements ICurioItem {
         return Component.translatable(isAwakened(stack)
                 ? "item.yansrelics.immortal_ring"
                 : "item.yansrelics.ordinary_ring");
+    }
+
+    @Override
+    public Rarity getRarity(ItemStack stack) {
+        return isAwakened(stack) ? Rarity.EPIC : super.getRarity(stack);
     }
 
     @Override
@@ -84,8 +93,6 @@ public class OrdinaryRingItem extends Item implements ICurioItem {
             player.getMainHandItem().shrink(1);
             // 图腾的粒子、音效与浮空物品动画都在客户端处理这个事件。
             level.broadcastEntityEvent(player, TOTEM_EVENT);
-            level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                    net.minecraft.sounds.SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
             if (player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.displayClientMessage(
                         Component.translatable("message.yansrelics.ordinary_ring.awakened"), true);
@@ -102,25 +109,19 @@ public class OrdinaryRingItem extends Item implements ICurioItem {
             return;
         }
 
-        // 装死状态下的那一行「风采」
-        tooltip.add(Component.translatable("tooltip.yansrelics.immortal_ring.flavor")
-                .withStyle(ChatFormatting.GRAY));
+        // 觉醒后的那一行「风采」：金 → 奶油白逐字渐变
+        tooltip.add(Tooltips.gradient(
+                Component.translatable("tooltip.yansrelics.immortal_ring.flavor").getString(),
+                FLAVOR_FROM, FLAVOR_TO));
 
-        if (isShiftDown()) {
+        if (Tooltips.isShiftDown()) {
             tooltip.add(Component.empty());
             tooltip.add(Component.translatable("tooltip.yansrelics.immortal_ring.header")
                     .withStyle(ChatFormatting.DARK_GRAY));
             tooltip.add(Component.translatable("tooltip.yansrelics.immortal_ring.l1")
-                    .withStyle(ChatFormatting.GRAY));
+                    .withStyle(style -> style.withColor(0xFFC94A)));
             tooltip.add(Component.translatable("tooltip.yansrelics.immortal_ring.l2")
-                    .withStyle(ChatFormatting.GRAY));
+                    .withStyle(style -> style.withColor(0x6FE7F5)));
         }
-    }
-
-    /** 只在客户端读 Shift；用 DistExecutor 保证服务端不会去碰 client 类。 */
-    private static boolean isShiftDown() {
-        return Boolean.TRUE.equals(DistExecutor.unsafeRunForDist(
-                () -> () -> net.minecraft.client.gui.screens.Screen.hasShiftDown(),
-                () -> () -> false));
     }
 }
