@@ -10,22 +10,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * 拦下 {@code Player#remove(RemovalReason.KILLED)} —— 绕过伤害管道、直接抹除玩家的写法。
+ * 拦 {@code Player#remove(RemovalReason)} —— 任何 reason 都要审。
  *
- * <p>为什么只拦 KILLED：原版玩家「重生」（{@code PlayerList#respawn}）与「退服」
- * 走的是 {@code removePlayerImmediately(..., DISCARDED)}，换维度走 {@code CHANGED_DIMENSION}；
- * 这两种必须放行，否则会卡在重生/传送界面。KILLED 在玩家身上没有原版调用点，
- * 只有外部「清除实体」会用到，拦它不会破坏原版行为。
+ * <p>之前只拦 KILLED（为了放行重生/退服的 DISCARDED），但攻击方可以传 DISCARDED/UNLOADED_* 把玩家移掉，
+ * 效果是卡重生界面 / 强制退服。现在改成：只要戴着已唤醒的指环、且不在原版合法移除入口的上下文里，
+ * 任何非 null reason 都取消。{@code super.remove(reason)} 之后的 {@code invalidateCaps()}、
+ * {@code inventoryMenu.removed(this)}、关容器 等副作用也不会发生。
+ *
+ * <p>{@code setRemoved} 那边（{@link EntityMixin}）还有一道同样的闸，覆盖不经过 Player#remove 的直接调用。
  */
-@Mixin(Player.class)
+@Mixin(value = Player.class, priority = 900)
 public abstract class PlayerMixin {
 
     @Inject(method = "remove(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
             at = @At("HEAD"), cancellable = true)
-    private void yansrelics$blockKilledRemoval(Entity.RemovalReason reason, CallbackInfo ci) {
-        if (reason == Entity.RemovalReason.KILLED
-                && (Object) this instanceof ServerPlayer player
-                && RingProtectionHandler.shouldBlockErasure(player)) {
+    private void yansrelics$blockRemoval(Entity.RemovalReason reason, CallbackInfo ci) {
+        if ((Object) this instanceof ServerPlayer player
+                && RingProtectionHandler.shouldBlockRemoval(player, reason)) {
             ci.cancel();
         }
     }
