@@ -25,9 +25,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public final class BranchAwakeningHandler {
 
-    /** 实体事件 35 = 不死图腾的粒子、音效与浮空物品（原版 {@code ClientPacketListener} 处理）。 */
-    private static final byte TOTEM_EVENT = 35;
-
     /** 触发仪式所需的生命值比例：不高于最大生命的 10%。 */
     private static final float HEALTH_THRESHOLD = 0.10F;
 
@@ -60,11 +57,11 @@ public final class BranchAwakeningHandler {
             return;
         }
 
+        ItemStack consumed = player.getMainHandItem().copyWithCount(1);
         OrdinaryBranchItem.awaken(offhand);
         player.getMainHandItem().shrink(1);
-        // 服务端只广播事件；粒子、音效、浮空物品都由客户端表现。
-        event.getLevel().broadcastEntityEvent(player, TOTEM_EVENT);
         if (player instanceof ServerPlayer serverPlayer) {
+            RelicActivation.play(serverPlayer, consumed);
             serverPlayer.displayClientMessage(
                     Component.translatable("message.yansrelics.ordinary_branch.awakened"), true);
         }

@@ -13,6 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import com.nike10124.yansrelics.handler.RelicActivation;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
@@ -34,9 +35,6 @@ public class OrdinaryRingItem extends Item implements ICurioItem {
 
     /** 唤醒标记：{@code {Awakened:1b}}。 */
     public static final String TAG_AWAKENED = "Awakened";
-
-    /** 物品启用的实体事件：35 = 不死图腾的粒子/音效/浮空物品。 */
-    private static final byte TOTEM_EVENT = 35;
 
     /** 觉醒后风味文字的渐变色：金 → 奶油白。 */
     private static final int FLAVOR_FROM = 0xFFD700;
@@ -89,11 +87,11 @@ public class OrdinaryRingItem extends Item implements ICurioItem {
         }
 
         if (!level.isClientSide) {
+            ItemStack consumed = player.getMainHandItem().copyWithCount(1);
             awaken(ring);
             player.getMainHandItem().shrink(1);
-            // 图腾的粒子、音效与浮空物品动画都在客户端处理这个事件。
-            level.broadcastEntityEvent(player, TOTEM_EVENT);
             if (player instanceof ServerPlayer serverPlayer) {
+                RelicActivation.play(serverPlayer, consumed);
                 serverPlayer.displayClientMessage(
                         Component.translatable("message.yansrelics.ordinary_ring.awakened"), true);
             }
