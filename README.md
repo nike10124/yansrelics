@@ -4,7 +4,7 @@
 Minecraft 1.20.1 · Forge 47 · 依赖 Curios（必装）、JEI（可选）。
 仓库：<https://github.com/nike10124/yansrelics>
 
-> **当前状态：可构建**。两件物品均已实装：`ordinary_ring`（一枚看似普通的指环）唤醒后防清除、免死、血量下限 10%；`ordinary_branch`（一段看似普通的枝条）戴着时食物回血改为按最大生命值 3% 结算（不低于 1 点）。
+> **当前状态：可构建**。三件物品均已实装：`ordinary_ring`（一枚看似普通的指环）唤醒后防清除、免死、血量下限 10%；`ordinary_branch`（一段看似普通的枝条）唤醒后戴着时食物回血改为按最大生命值 3% 结算（不低于 1 点）；`lethe_water`（忘川之水）使用后消耗，清除周围 6 格内所有生物的 AI（范围内没有生物时作用于最近的一只）。
 > 设计方向、首批清单由作者给，见 [`docs/交接.md`](docs/交接.md)。
 
 ## 构建
@@ -27,7 +27,8 @@ src/main/java/com/nike10124/yansrelics/
 ├─ handler/               物品效果（事件驱动）
 └─ mixin/                 需要拦原版方法时（EntityMixin / PlayerMixin）
 src/main/resources/assets/yansrelics/lang/{zh_cn,en_us}.json
-src/main/resources/data/yansrelics/curios/slots/ring.json
+src/main/resources/data/yansrelics/curios/entities/player.json
+src/main/resources/data/curios/tags/items/{ring,charm}.json
 ```
 
 ## 开发约定

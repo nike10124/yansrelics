@@ -3,6 +3,7 @@
   "item.yansrelics.world_tree_branch": "世界树的枝条",
   "item.yansrelics.ordinary_ring": "一枚看似普通的指环",
   "item.yansrelics.immortal_ring": "不朽之戒",
+  "item.yansrelics.lethe_water": "忘川之水",
   "itemGroup.yansrelics.main": "Yan 的神之遗物",
   "tooltip.yansrelics.ordinary_ring.hint": "向它奉献某物，以此展现它全部的力量。",
   "tooltip.yansrelics.ordinary_branch.hint": "在绝境中向它献上生机，从而使它复苏。",
@@ -15,5 +16,9 @@
   "tooltip.yansrelics.immortal_ring.l2": "·永恒存在（你不会被清除）",
   "message.yansrelics.ordinary_ring.awakened": "指环在你手中沉了下去。",
   "message.yansrelics.ordinary_branch.awakened": "枝条在你手中复苏了。",
-  "message.yansrelics.ordinary_ring.saved": "【不朽之戒】有什么东西替你挡下了死亡"
+  "message.yansrelics.ordinary_ring.saved": "【不朽之戒】有什么东西替你挡下了死亡",
+  "tooltip.yansrelics.lethe_water.description": "幽静的河水淌过，带走周围生灵的思绪",
+  "tooltip.yansrelics.lethe_water.header": "使用时：",
+  "tooltip.yansrelics.lethe_water.l1": "· 使用后消耗，清除周围 6 格内所有生物的 AI",
+  "tooltip.yansrelics.lethe_water.l2": "· 若范围内没有生物，则作用于离你最近的生物"
 }

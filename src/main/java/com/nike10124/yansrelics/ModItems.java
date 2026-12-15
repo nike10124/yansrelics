@@ -2,6 +2,7 @@ package com.nike10124.yansrelics;
 
 import com.nike10124.yansrelics.item.OrdinaryBranchItem;
 import com.nike10124.yansrelics.item.OrdinaryRingItem;
+import com.nike10124.yansrelics.item.LetheWaterItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -34,6 +35,10 @@ public final class ModItems {
     /** 一枚看似普通的指环（功能未定，先占位）。 */
     public static final RegistryObject<Item> ORDINARY_RING =
             ITEMS.register("ordinary_ring", OrdinaryRingItem::new);
+
+    /** 忘川之水：使用后清除周围 6 格内所有生物的 AI。 */
+    public static final RegistryObject<Item> LETHE_WATER =
+            ITEMS.register("lethe_water", LetheWaterItem::new);
 
     private ModItems() {
     }

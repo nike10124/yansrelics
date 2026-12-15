@@ -3,6 +3,7 @@
   "item.yansrelics.world_tree_branch": "Branch of the World Tree",
   "item.yansrelics.ordinary_ring": "An Ordinary-Looking Ring",
   "item.yansrelics.immortal_ring": "Ring of Immortality",
+  "item.yansrelics.lethe_water": "Water of Lethe",
   "itemGroup.yansrelics.main": "Yan's Relics of the Gods",
   "tooltip.yansrelics.ordinary_ring.hint": "Offer something to it, and it will show its true power.",
   "tooltip.yansrelics.ordinary_branch.hint": "Offer it your vitality in your darkest moment, and it shall revive.",
@@ -15,5 +16,9 @@
   "tooltip.yansrelics.immortal_ring.l2": "· Everlasting (you cannot be removed)",
   "message.yansrelics.ordinary_ring.awakened": "The ring sinks into your hand.",
   "message.yansrelics.ordinary_branch.awakened": "The branch revives in your hand.",
-  "message.yansrelics.ordinary_ring.saved": "[Ring of Immortality] Something turned your death aside"
+  "message.yansrelics.ordinary_ring.saved": "[Ring of Immortality] Something turned your death aside",
+  "tooltip.yansrelics.lethe_water.description": "A quiet river flows past, carrying away the thoughts of all creatures around it",
+  "tooltip.yansrelics.lethe_water.header": "When used:",
+  "tooltip.yansrelics.lethe_water.l1": "· Consumed on use; clears the AI of all creatures within 6 blocks",
+  "tooltip.yansrelics.lethe_water.l2": "· If no creature is in range, affects the nearest creature to you instead"
 }

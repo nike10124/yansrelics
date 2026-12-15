@@ -24,6 +24,7 @@ public final class ModCreativeTabs {
             .displayItems((parameters, output) -> {
                 output.accept(ModItems.ORDINARY_BRANCH.get());
                 output.accept(ModItems.ORDINARY_RING.get());
+                output.accept(ModItems.LETHE_WATER.get());
             })
             .build());
 
