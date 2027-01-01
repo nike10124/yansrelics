@@ -11,6 +11,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -31,6 +32,12 @@ public class LetheWaterItem extends Item {
 
     public LetheWaterItem() {
         super(new Properties().stacksTo(16));
+    }
+
+    /** 作者 2027-01-01 定：忘川之水为史诗稀有度。 */
+    @Override
+    public Rarity getRarity(ItemStack stack) {
+        return Rarity.EPIC;
     }
 
     @Override
