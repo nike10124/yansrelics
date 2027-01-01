@@ -30,6 +30,10 @@ public class LetheWaterItem extends Item {
     /** 作用半径（格）。 */
     public static final double RADIUS = 6.0;
 
+    /** 介绍文字的渐变色：河水深蓝 → 浅青。 */
+    private static final int DESCRIPTION_FROM = 0x4A6FD4;
+    private static final int DESCRIPTION_TO = 0xB8F2FF;
+
     public LetheWaterItem() {
         super(new Properties().stacksTo(16));
     }
@@ -84,8 +88,9 @@ public class LetheWaterItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.yansrelics.lethe_water.description")
-                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Tooltips.gradient(
+                Component.translatable("tooltip.yansrelics.lethe_water.description").getString(),
+                DESCRIPTION_FROM, DESCRIPTION_TO));
         if (Tooltips.isShiftDown()) {
             tooltip.add(Component.empty());
             tooltip.add(Component.translatable("tooltip.yansrelics.lethe_water.header")
