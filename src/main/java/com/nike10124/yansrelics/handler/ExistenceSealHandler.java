@@ -14,8 +14,9 @@ import top.theillusivec4.curios.api.CuriosApi;
  * <p>作者 2026-12-07 定：该伤害固定为<b>目标最大生命值的 10%</b>，不受攻击力、防御、
  * 伤害减免，以及任何手段的限伤影响。
  *
- * <p>为什么挂在 {@link LivingHurtEvent} 且 {@code receiveCanceled = true}：
+ * <p>为什么挂在 {@link LivingHurtEvent}（{@code receiveCanceled = false}）：
  * <ul>
+ *   <li>作者 2027-01-01 定：{@code receiveCanceled = false}，事件被其他模组/机制取消时本效果不生效。</li>
  *   <li>{@code LivingHurtEvent} 在护甲/抗性/吸收结算之前触发，即使盾牌把本次伤害挡到 0，
  *       原版仍会调用 {@code actuallyHurt(source, 0)} 触发它；而 {@code LivingDamageEvent}
  *       在「减到 0 就直接 return」之后才发，盾牌完全格挡时收不到。</li>
@@ -33,7 +34,7 @@ public final class ExistenceSealHandler {
     private ExistenceSealHandler() {
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true)
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
     public static void onLivingHurt(LivingHurtEvent event) {
         LivingEntity target = event.getEntity();
         if (target.level().isClientSide) {
