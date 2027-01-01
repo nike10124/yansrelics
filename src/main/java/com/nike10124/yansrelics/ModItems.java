@@ -3,6 +3,7 @@ package com.nike10124.yansrelics;
 import com.nike10124.yansrelics.item.OrdinaryBranchItem;
 import com.nike10124.yansrelics.item.OrdinaryRingItem;
 import com.nike10124.yansrelics.item.LetheWaterItem;
+import com.nike10124.yansrelics.item.ExistenceSealItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -39,6 +40,10 @@ public final class ModItems {
     /** 忘川之水：使用后清除周围 6 格内所有生物的 AI。 */
     public static final RegistryObject<Item> LETHE_WATER =
             ITEMS.register("lethe_water", LetheWaterItem::new);
+
+    /** 存在之印：饰品；佩戴者每次攻击额外造成目标最大生命值 10% 的真实伤害。 */
+    public static final RegistryObject<Item> EXISTENCE_SEAL =
+            ITEMS.register("existence_seal", ExistenceSealItem::new);
 
     private ModItems() {
     }

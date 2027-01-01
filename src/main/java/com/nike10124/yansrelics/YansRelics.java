@@ -2,6 +2,7 @@ package com.nike10124.yansrelics;
 
 import com.mojang.logging.LogUtils;
 import com.nike10124.yansrelics.handler.BranchAwakeningHandler;
+import com.nike10124.yansrelics.handler.ExistenceSealHandler;
 import com.nike10124.yansrelics.handler.RingProtectionHandler;
 import com.nike10124.yansrelics.network.YansNetwork;
 import net.minecraftforge.common.MinecraftForge;
@@ -35,6 +36,7 @@ public class YansRelics {
         // 游戏总线的物品效果（指环的生存端、枝条的唤醒仪式）。
         MinecraftForge.EVENT_BUS.register(RingProtectionHandler.class);
         MinecraftForge.EVENT_BUS.register(BranchAwakeningHandler.class);
+        MinecraftForge.EVENT_BUS.register(ExistenceSealHandler.class);
         YansNetwork.register();
 
         modBus.addListener(this::commonSetup);
@@ -46,6 +48,7 @@ public class YansRelics {
         event.enqueueWork(() -> {
             CuriosApi.registerCurio(ModItems.ORDINARY_RING.get(), (ICurioItem) ModItems.ORDINARY_RING.get());
             CuriosApi.registerCurio(ModItems.ORDINARY_BRANCH.get(), (ICurioItem) ModItems.ORDINARY_BRANCH.get());
+            CuriosApi.registerCurio(ModItems.EXISTENCE_SEAL.get(), (ICurioItem) ModItems.EXISTENCE_SEAL.get());
         });
         LOGGER.info("[{}] 已加载", MODID);
     }
