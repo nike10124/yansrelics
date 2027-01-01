@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -22,8 +23,18 @@ import java.util.List;
  */
 public class ExistenceSealItem extends Item implements ICurioItem {
 
+    /** 介绍文字的渐变色：紫罗兰 → 暖金。 */
+    private static final int DESCRIPTION_FROM = 0xB388FF;
+    private static final int DESCRIPTION_TO = 0xFFE9B0;
+
     public ExistenceSealItem() {
         super(new Properties().stacksTo(1));
+    }
+
+    /** 作者 2027-01-01 定：存在之印的稀有度是史诗。 */
+    @Override
+    public Rarity getRarity(ItemStack stack) {
+        return Rarity.EPIC;
     }
 
     @Override
@@ -33,8 +44,9 @@ public class ExistenceSealItem extends Item implements ICurioItem {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tooltip.yansrelics.existence_seal.description")
-                .withStyle(ChatFormatting.GRAY));
+        tooltip.add(Tooltips.gradient(
+                Component.translatable("tooltip.yansrelics.existence_seal.description").getString(),
+                DESCRIPTION_FROM, DESCRIPTION_TO));
         if (Tooltips.isShiftDown()) {
             tooltip.add(Component.empty());
             tooltip.add(Component.translatable("tooltip.yansrelics.existence_seal.header")

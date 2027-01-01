@@ -22,7 +22,7 @@
   "tooltip.yansrelics.lethe_water.header": "使用时：",
   "tooltip.yansrelics.lethe_water.l1": "· 使用后消耗，清除周围 6 格内所有生物的 AI",
   "tooltip.yansrelics.lethe_water.l2": "· 若范围内没有生物，则作用于离你最近的生物",
-  "tooltip.yansrelics.existence_seal.description": "凭借至高者的印记，获得剖离存在的能力（每次攻击额外造成对方10%最大生命值的真实伤害）",
+  "tooltip.yansrelics.existence_seal.description": "凭借至高者的印记，获得剖离存在的能力",
   "tooltip.yansrelics.existence_seal.header": "佩戴时：",
   "tooltip.yansrelics.existence_seal.l1": "· 每次攻击额外造成目标最大生命值 10% 的真实伤害（无视攻击力、防御、伤害减免与任何限伤）"
 }
